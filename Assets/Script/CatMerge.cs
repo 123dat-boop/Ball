@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,8 +13,23 @@ public class CatMerge : MonoBehaviour
     private bool hasMerged = false;
     private SocreManager scoreManager;
     private CatInfo catInfo;
+
+    private static readonly float[] LevelPpu =
+    {
+        1800f,
+        1600f,
+        1400f,
+        1300f,
+        1100f,
+        1000f,
+        800f,
+        600f,
+        500f,
+        400f
+    };
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        // Merge và xóa bóng
         if (collision.gameObject.CompareTag("Ball"))
         {
             CatMerge ortherCat = collision.gameObject.GetComponent<CatMerge>();
@@ -28,7 +43,17 @@ public class CatMerge : MonoBehaviour
                     Vector2 spawnPos = (transform.position + collision.transform.position) / 2f;
                     CreateNextLevelCat(spawnPos);
                     scoreManager.AddScore(catInfo.scoreValue);
-                    
+                    // Hiệu ứng Merge
+                    int index = Mathf.Clamp(ballLevel -1, 0, LevelPpu .Length -1);
+                    float sizeRatioToLv1 = LevelPpu[0] / LevelPpu[index];
+                    float baseScale = 0.35f;
+                    float vfxScale = Mathf.Clamp(baseScale * sizeRatioToLv1 ,0.1f,3.0f);
+                    if(MergeVfxManager.Instance != null)
+                    {
+                        MergeVfxManager.Instance.SpawnMergeVfx(spawnPos, 1f);
+
+                    }
+
                     Destroy(this.gameObject);
                     Destroy(collision.gameObject);
 

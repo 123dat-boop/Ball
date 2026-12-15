@@ -567,6 +567,53 @@ MonoBehaviour:
   HienTongDiem: {fileID: 1983725988}
   TatgameOverManager: {fileID: 47752499}
   buttenChoiTiep: {fileID: 1258694305}
+--- !u!1 &137235944
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 137235946}
+  - component: {fileID: 137235945}
+  m_Layer: 0
+  m_Name: MergeVfxManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &137235945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137235944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f35fdccbea480043a523db6031cd7ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  allVfxConfigs:
+  - {fileID: 11400000, guid: b5214dbaf8acc304ab7f2f79d5a35473, type: 2}
+  fallbackConfig: {fileID: 11400000, guid: b5214dbaf8acc304ab7f2f79d5a35473, type: 2}
+--- !u!4 &137235946
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137235944}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &145439584
 GameObject:
   m_ObjectHideFlags: 0
@@ -3451,3 +3498,4 @@ SceneRoots:
   - {fileID: 47752503}
   - {fileID: 292987169}
   - {fileID: 1586655569}
+  - {fileID: 137235946}
